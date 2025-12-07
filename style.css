@@ -1,0 +1,1348 @@
+:root {
+    --primary: #ffb6c1;
+    --primary-light: #ffeef2;
+    --secondary: #b4e0dc;
+    --accent: #d8b4fe;
+    --text: #5a5a5a;
+    --text-light: #888;
+    --white: #ffffff;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --radius: 16px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #fefefe;
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Фоновые украшения */
+.decoration {
+    position: fixed;
+    font-size: 24px;
+    opacity: 0.1;
+    z-index: -1;
+    animation: float 15s infinite ease-in-out;
+    pointer-events: none;
+}
+
+.decoration-1 {
+    top: 10%;
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.decoration-2 {
+    top: 20%;
+    right: 10%;
+    animation-delay: 3s;
+}
+
+.decoration-3 {
+    bottom: 30%;
+    left: 15%;
+    animation-delay: 6s;
+}
+
+.decoration-4 {
+    bottom: 15%;
+    right: 20%;
+    animation-delay: 9s;
+}
+
+.decoration-5 {
+    top: 40%;
+    left: 25%;
+    animation-delay: 12s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    33% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+    66% {
+        transform: translateY(10px) rotate(-5deg);
+    }
+}
+
+/* Шапка */
+header {
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: var(--shadow);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    color: var(--primary);
+    font-size: 28px;
+}
+
+.logo-text {
+    font-size: 24px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ffb6c1, #d8b4fe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.logo-subtitle {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-left: 5px;
+    opacity: 0.7;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+nav a:hover {
+    background-color: var(--primary-light);
+    color: #ff6b8b;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.user-id {
+    background-color: var(--secondary);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.btn {
+    padding: 10px 24px;
+    border-radius: 24px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-small {
+    padding: 8px 16px;
+    font-size: 14px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #ffb6c1, #ff8fab);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 182, 193, 0.3);
+}
+
+.btn-secondary {
+    background-color: var(--secondary);
+    color: var(--text);
+}
+
+.btn-secondary:hover {
+    background-color: #9bd1cb;
+    transform: translateY(-2px);
+}
+
+#language-toggle {
+    min-width: 60px;
+}
+
+/* Основной контент */
+main {
+    min-height: calc(100vh - 300px);
+    padding: 40px 0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Страницы */
+.page {
+    padding: 20px;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Страница регистрации/входа */
+.auth-form {
+    max-width: 500px;
+    margin: 0 auto;
+    background-color: var(--white);
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-form::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #ffb6c1, #b4e0dc, #d8b4fe);
+}
+
+.auth-form h2 {
+    margin-bottom: 30px;
+    text-align: center;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.form-row .form-group {
+    flex: 1;
+    margin-bottom: 0;
+    min-width: 200px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: var(--transition);
+    background-color: #f9f9f9;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(255, 182, 193, 0.2);
+    background-color: white;
+}
+
+.toggle-auth {
+    text-align: center;
+    margin-top: 20px;
+    color: var(--text-light);
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.toggle-auth a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Личный кабинет */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.dashboard-header h2 {
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* Карточка желания */
+.wish-card {
+    background-color: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: var(--transition);
+    position: relative;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.wish-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    padding: 25px 20px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    min-height: 120px;
+}
+
+.card-actions {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    gap: 10px;
+    z-index: 2;
+}
+
+.card-action-btn {
+    background: rgba(255, 255, 255, 0.25);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    transition: var(--transition);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-action-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(1.1);
+}
+
+.card-theme {
+    font-size: 13px;
+    opacity: 0.95;
+    margin-bottom: 5px;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    letter-spacing: 0.5px;
+}
+
+.card-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.card-content {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.wish-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: var(--transition);
+}
+
+.wish-item:hover {
+    background-color: rgba(255, 182, 193, 0.05);
+    padding-left: 5px;
+    padding-right: 5px;
+    border-radius: 8px;
+}
+
+.wish-item:last-child {
+    border-bottom: none;
+}
+
+.wish-info {
+    flex: 1;
+    min-width: 0; /* Для корректного обрезания текста */
+}
+
+.wish-name {
+    font-weight: 500;
+    margin-bottom: 4px;
+    word-break: break-word;
+}
+
+.wish-link {
+    font-size: 13px;
+    color: var(--primary);
+    text-decoration: none;
+    word-break: break-all;
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.wish-link:hover {
+    text-decoration: underline;
+}
+
+.wish-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.wish-action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background-color: #f5f5f5;
+    color: var(--text);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.wish-action-btn:hover {
+    background-color: var(--primary-light);
+    color: #ff6b8b;
+}
+
+.add-wish-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border: 2px dashed #ddd;
+    border-radius: 12px;
+    color: var(--text-light);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.add-wish-btn:hover {
+    background-color: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* Дизайн карточек для разных праздников */
+.birthday-theme {
+    background: linear-gradient(135deg, #ffb6c1, #ff8fab);
+    border-color: #ff8fab;
+}
+
+.birthday-theme::before {
+    content: "🎈";
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 24px;
+    opacity: 0.9;
+    z-index: 1;
+}
+
+.birthday-theme::after {
+    content: "🎂";
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    font-size: 24px;
+    opacity: 0.9;
+    z-index: 1;
+}
+
+.birthday-theme .card-header {
+    background: linear-gradient(135deg, #ffb6c1, #ff8fab);
+    position: relative;
+}
+
+.birthday-theme .card-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background-image: 
+        radial-gradient(circle at 25px 20px, rgba(255, 255, 255, 0.4) 8px, transparent 8px),
+        radial-gradient(circle at 75px 15px, rgba(255, 255, 255, 0.4) 10px, transparent 10px),
+        radial-gradient(circle at 125px 25px, rgba(255, 255, 255, 0.4) 7px, transparent 7px);
+    background-repeat: repeat-x;
+    background-size: 150px 40px;
+}
+
+.newyear-theme {
+    background: linear-gradient(135deg, #b4e0dc, #8fd3d3);
+    border-color: #8fd3d3;
+}
+
+.newyear-theme::before {
+    content: "🎄";
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 24px;
+    opacity: 0.9;
+    z-index: 1;
+}
+
+.newyear-theme::after {
+    content: "❄️";
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    font-size: 24px;
+    opacity: 0.9;
+    z-index: 1;
+}
+
+.newyear-theme .card-header {
+    background: linear-gradient(135deg, #b4e0dc, #8fd3d3);
+    position: relative;
+}
+
+.newyear-theme .card-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 35px;
+    background-image: 
+        radial-gradient(circle at 15px 18px, #ff6b6b 5px, transparent 5px),
+        radial-gradient(circle at 55px 12px, #4ecdc4 6px, transparent 6px),
+        radial-gradient(circle at 95px 20px, #ffe66d 5px, transparent 5px),
+        radial-gradient(circle at 135px 15px, #1a535c 5px, transparent 5px);
+    background-repeat: repeat-x;
+    background-size: 160px 35px;
+}
+
+.christmas-theme {
+    background: linear-gradient(135deg, #ffccd5, #ff9aa2);
+    border-color: #ff9aa2;
+}
+
+.christmas-theme::before {
+    content: "🎅";
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 24px;
+    opacity: 0.9;
+    z-index: 1;
+}
+
+.christmas-theme::after {
+    content: "🦌";
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    font-size: 24px;
+    opacity: 0.9;
+    z-index: 1;
+}
+
+.christmas-theme .card-header {
+    background: linear-gradient(135deg, #ffccd5, #ff9aa2);
+    position: relative;
+}
+
+.christmas-theme .card-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 25px;
+    background-image: 
+        repeating-linear-gradient(
+            90deg,
+            #ff6b6b 0px,
+            #ff6b6b 12px,
+            #2ecc71 12px,
+            #2ecc71 24px,
+            #ffffff 24px,
+            #ffffff 36px
+        );
+    border-radius: 12px 12px 0 0;
+}
+
+.easter-theme {
+    background: linear-gradient(135deg, #d8b4fe, #c084fc);
+    border-color: #c084fc;
+}
+
+.easter-theme::before {
+    content: "🐣";
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 24px;
+    opacity: 0.9;
+    z-index: 1;
+}
+
+.easter-theme::after {
+    content: "🌸";
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    font-size: 24px;
+    opacity: 0.9;
+    z-index: 1;
+}
+
+.easter-theme .card-header {
+    background: linear-gradient(135deg, #d8b4fe, #c084fc);
+    position: relative;
+}
+
+.easter-theme .card-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background-image: 
+        radial-gradient(ellipse at 30px 15px, #ffd166 12px, transparent 12px),
+        radial-gradient(ellipse at 90px 20px, #ef476f 10px, transparent 10px),
+        radial-gradient(ellipse at 150px 15px, #06d6a0 12px, transparent 12px);
+    background-repeat: repeat-x;
+    background-size: 180px 30px;
+}
+
+.valentine-theme {
+    background: linear-gradient(135deg, #ffafcc, #ff6b8b);
+    border-color: #ff6b8b;
+}
+
+.valentine-theme::before {
+    content: "❤️";
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 24px;
+    opacity: 0.9;
+    z-index: 1;
+}
+
+.valentine-theme::after {
+    content: "💝";
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    font-size: 24px;
+    opacity: 0.9;
+    z-index: 1;
+}
+
+.valentine-theme .card-header {
+    background: linear-gradient(135deg, #ffafcc, #ff6b8b);
+    position: relative;
+}
+
+.valentine-theme .card-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background-image: 
+        radial-gradient(circle at 40px 20px, rgba(255, 255, 255, 0.7) 10px, transparent 10px),
+        radial-gradient(circle at 100px 25px, rgba(255, 255, 255, 0.7) 8px, transparent 8px),
+        radial-gradient(circle at 160px 20px, rgba(255, 255, 255, 0.7) 12px, transparent 12px);
+    background-repeat: repeat-x;
+    background-size: 200px 40px;
+}
+
+.halloween-theme {
+    background: linear-gradient(135deg, #ff9e6d, #ff7b54);
+    border-color: #ff7b54;
+}
+
+.halloween-theme::before {
+    content: "🎃";
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 24px;
+    opacity: 0.9;
+    z-index: 1;
+}
+
+.halloween-theme::after {
+    content: "🦇";
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    font-size: 24px;
+    opacity: 0.9;
+    z-index: 1;
+}
+
+.halloween-theme .card-header {
+    background: linear-gradient(135deg, #ff9e6d, #ff7b54);
+    position: relative;
+}
+
+.halloween-theme .card-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background-image: 
+        radial-gradient(circle at 25px 15px, #000000 8px, transparent 8px),
+        radial-gradient(circle at 85px 10px, #000000 6px, transparent 6px),
+        radial-gradient(circle at 145px 20px, #000000 7px, transparent 7px);
+    background-repeat: repeat-x;
+    background-size: 180px 30px;
+}
+
+.general-theme {
+    background: linear-gradient(135deg, #a2d2ff, #cdb4db);
+    border-color: #cdb4db;
+}
+
+.general-theme::before {
+    content: "🎁";
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 24px;
+    opacity: 0.9;
+    z-index: 1;
+}
+
+.general-theme::after {
+    content: "✨";
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    font-size: 24px;
+    opacity: 0.9;
+    z-index: 1;
+}
+
+.general-theme .card-header {
+    background: linear-gradient(135deg, #a2d2ff, #cdb4db);
+    position: relative;
+}
+
+.general-theme .card-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background-image: 
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 5px,
+            rgba(255, 255, 255, 0.4) 5px,
+            rgba(255, 255, 255, 0.4) 10px
+        );
+}
+
+/* Декоративные элементы для всех карточек */
+.wish-card::before,
+.wish-card::after {
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Профиль пользователя */
+.profile-container {
+    background-color: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.profile-header {
+    padding: 30px;
+    background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+    color: var(--text);
+}
+
+.profile-content {
+    padding: 30px;
+}
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background-color: var(--primary-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    color: var(--primary);
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.avatar-upload-btn {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.avatar-upload-btn:hover {
+    background-color: #ff8da1;
+    transform: scale(1.1);
+}
+
+.profile-details {
+    flex: 1;
+    min-width: 250px;
+}
+
+.profile-details h3 {
+    font-size: 24px;
+    margin-bottom: 8px;
+    color: var(--text);
+}
+
+.profile-email {
+    color: var(--text-light);
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.profile-birthdate {
+    color: var(--text);
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+.profile-id {
+    background-color: var(--secondary);
+    padding: 8px 16px;
+    border-radius: 20px;
+    display: inline-block;
+    font-size: 14px;
+}
+
+.profile-section {
+    margin-bottom: 30px;
+}
+
+.profile-section h3 {
+    margin-bottom: 15px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.stat-card {
+    background-color: var(--primary-light);
+    padding: 20px;
+    border-radius: var(--radius);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.stat-icon {
+    font-size: 32px;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.mt-10 {
+    margin-top: 10px;
+}
+
+/* Поиск карточек */
+.search-section {
+    background-color: var(--white);
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: var(--shadow);
+    margin-bottom: 40px;
+}
+
+.search-form {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.search-input {
+    flex: 1;
+    padding: 14px;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 16px;
+    min-width: 250px;
+}
+
+.search-tips {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: var(--primary-light);
+    border-radius: 12px;
+    color: var(--text);
+}
+
+.search-tips p {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Модальные окна */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-content {
+    background-color: var(--white);
+    border-radius: var(--radius);
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.modal-header {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    background-color: var(--white);
+    z-index: 1;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-light);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.modal-close:hover {
+    background-color: #f5f5f5;
+}
+
+/* Футер */
+footer {
+    background-color: var(--primary-light);
+    padding: 40px 0 20px;
+    color: var(--text);
+    margin-top: 40px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.footer-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-section h3 {
+    margin-bottom: 20px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-description {
+    margin-top: 10px;
+    line-height: 1.6;
+    color: var(--text-light);
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links a {
+    color: var(--text);
+    text-decoration: none;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-links a:hover {
+    color: #ff6b8b;
+    transform: translateX(5px);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+/* Анимации */
+@keyframes float-card {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.wish-card:hover::before,
+.wish-card:hover::after {
+    animation: float-card 2s ease-in-out infinite;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+    
+    nav ul {
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    nav a {
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+    
+    .header-right {
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+    }
+    
+    .user-info {
+        justify-content: center;
+    }
+    
+    .cards-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .search-form {
+        flex-direction: column;
+    }
+    
+    .search-input {
+        min-width: 100%;
+    }
+    
+    .dashboard-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .profile-info {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .profile-details {
+        min-width: 100%;
+    }
+    
+    .profile-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .auth-form {
+        padding: 30px 20px;
+    }
+    
+    .form-row .form-group {
+        min-width: 100%;
+    }
+    
+    /* Уменьшаем декоративные элементы на мобильных */
+    .birthday-theme::before,
+    .birthday-theme::after,
+    .newyear-theme::before,
+    .newyear-theme::after,
+    .christmas-theme::before,
+    .christmas-theme::after,
+    .easter-theme::before,
+    .easter-theme::after,
+    .valentine-theme::before,
+    .valentine-theme::after,
+    .halloween-theme::before,
+    .halloween-theme::after,
+    .general-theme::before,
+    .general-theme::after {
+        font-size: 18px;
+    }
+    
+    /* Скрываем некоторые украшения на очень маленьких экранах */
+    @media (max-width: 480px) {
+        .decoration {
+            display: none;
+        }
+    }
+}
+
+/* Дополнительные классы для отступов */
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Стили для полей ввода в модальном окне карточки */
+.wish-field {
+    margin-bottom: 15px;
+}
+
+/* Улучшенные стили для кнопок редактирования/удаления */
+.card-action-btn i {
+    font-size: 14px;
+}
+
+/* Улучшенные стили для ссылок в карточках */
+.wish-link {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Стили для placeholder'ов в темной теме (если будет добавлена) */
+::placeholder {
+    color: var(--text-light);
+    opacity: 0.7;
+}
+
+/* Стили для скроллбара */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ff8da1;
+}
+
+/* Улучшенные стили для выпадающих списков */
+select.form-control {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a5a5a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 16px;
+    padding-right: 40px;
+}
