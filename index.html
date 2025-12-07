@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WishMap - Карта желаний</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Фоновые украшения -->
+    <div class="decoration decoration-1">🎁</div>
+    <div class="decoration decoration-2">✨</div>
+    <div class="decoration decoration-3">❤️</div>
+    <div class="decoration decoration-4">🌟</div>
+    <div class="decoration decoration-5">🎈</div>
+
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-gift logo-icon"></i>
+                <span class="logo-text">WishMap</span>
+                <span class="logo-subtitle">Карта желаний</span>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" id="nav-dashboard">Мои желания</a></li>
+                    <li><a href="#" id="nav-search">Найти желания</a></li>
+                    <li><a href="#" id="nav-profile">Профиль</a></li>
+                    <li><a href="#" id="nav-logout">Выйти</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-right">
+                <div class="user-info hidden" id="user-info">
+                    <span class="user-id">ID: <span id="user-id-display">000000</span></span>
+                    <span id="username-display">Пользователь</span>
+                </div>
+                <button class="btn btn-secondary btn-small" id="language-toggle">
+                    <i class="fas fa-globe"></i> EN
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="container">
+        <!-- Страница регистрации -->
+        <div id="register-page" class="page">
+            <div class="auth-form">
+                <h2><i class="fas fa-user-plus"></i> Регистрация</h2>
+                <form id="register-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-firstname">Имя</label>
+                            <input type="text" id="reg-firstname" class="form-control" placeholder="Введите имя">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-lastname">Фамилия</label>
+                            <input type="text" id="reg-lastname" class="form-control" placeholder="Введите фамилию">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Электронная почта</label>
+                        <input type="email" id="reg-email" class="form-control" placeholder="Введите email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Пароль</label>
+                        <input type="password" id="reg-password" class="form-control" placeholder="Введите пароль" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-birthdate">Дата рождения</label>
+                        <input type="date" id="reg-birthdate" class="form-control">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-user-check"></i> Зарегистрироваться
+                    </button>
+                </form>
+                <div class="toggle-auth">
+                    Уже есть аккаунт? <a href="#" id="show-login">Войти</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Страница входа -->
+        <div id="login-page" class="page hidden">
+            <div class="auth-form">
+                <h2><i class="fas fa-sign-in-alt"></i> Вход</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Электронная почта</label>
+                        <input type="email" id="login-email" class="form-control" placeholder="Введите email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Пароль</label>
+                        <input type="password" id="login-password" class="form-control" placeholder="Введите пароль" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-sign-in-alt"></i> Войти
+                    </button>
+                </form>
+                <div class="toggle-auth">
+                    Нет аккаунта? <a href="#" id="show-register">Зарегистрироваться</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Личный кабинет -->
+        <div id="dashboard-page" class="page hidden">
+            <div class="dashboard-header">
+                <h2><i class="fas fa-gift"></i> Мои карточки желаний</h2>
+                <button class="btn btn-primary" id="create-card-btn">
+                    <i class="fas fa-plus"></i> Создать карточку
+                </button>
+            </div>
+            <div class="cards-container" id="my-cards-container">
+                <!-- Карточки будут добавлены с помощью JavaScript -->
+            </div>
+        </div>
+
+        <!-- Страница профиля -->
+        <div id="profile-page" class="page hidden">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <h2><i class="fas fa-user-circle"></i> Мой профиль</h2>
+                </div>
+                <div class="profile-content">
+                    <div class="profile-info">
+                        <div class="profile-avatar" id="profile-avatar">
+                            <i class="fas fa-user"></i>
+                            <input type="file" id="avatar-upload" accept="image/*" class="hidden">
+                            <button class="avatar-upload-btn" id="change-avatar-btn">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                        </div>
+                        <div class="profile-details">
+                            <h3 id="profile-fullname">Имя Фамилия</h3>
+                            <p class="profile-email" id="profile-email">email@example.com</p>
+                            <p class="profile-birthdate" id="profile-birthdate">Дата рождения: не указана</p>
+                            <div class="profile-id">
+                                <strong>Ваш ID:</strong> <span id="profile-id-display">000000</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-section">
+                        <h3><i class="fas fa-edit"></i> О себе</h3>
+                        <textarea id="profile-bio" class="form-control" placeholder="Расскажите немного о себе..." rows="4"></textarea>
+                        <button class="btn btn-secondary btn-small mt-10" id="save-bio-btn">
+                            <i class="fas fa-save"></i> Сохранить
+                        </button>
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <div class="stat-card">
+                            <i class="fas fa-gift stat-icon"></i>
+                            <div class="stat-value" id="stats-cards-count">0</div>
+                            <div class="stat-label">Карточек желаний</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-heart stat-icon"></i>
+                            <div class="stat-value" id="stats-wishes-count">0</div>
+                            <div class="stat-label">Всего желаний</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-calendar-alt stat-icon"></i>
+                            <div class="stat-value" id="stats-days">0</div>
+                            <div class="stat-label">Дней с нами</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Поиск карточек других пользователей -->
+        <div id="search-page" class="page hidden">
+            <div class="search-section">
+                <h2><i class="fas fa-search"></i> Найти карточки желаний других пользователей</h2>
+                <form id="search-form" class="search-form">
+                    <input type="text" class="search-input" id="search-user-id" placeholder="Введите ID пользователя (например: 123456)" required>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-search"></i> Найти
+                    </button>
+                </form>
+                <div class="search-tips">
+                    <p><i class="fas fa-lightbulb"></i> Попросите друга поделиться его ID, чтобы увидеть его список желаний!</p>
+                </div>
+            </div>
+            <div id="search-results">
+                <!-- Результаты поиска будут добавлены с помощью JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно создания/редактирования карточки -->
+    <div id="card-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title"><i class="fas fa-gift"></i> Новая карточка желаний</h3>
+                <button class="modal-close" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="card-form">
+                    <div class="form-group">
+                        <label for="card-title-input"><i class="fas fa-heading"></i> Название карточки</label>
+                        <input type="text" id="card-title-input" class="form-control" placeholder="Например: Мой день рождения" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="card-theme"><i class="fas fa-palette"></i> Тема карточки</label>
+                        <select id="card-theme" class="form-control" required>
+                            <option value="birthday">🎂 День рождения</option>
+                            <option value="newyear">🎄 Новый год</option>
+                            <option value="christmas">🎅 Рождество</option>
+                            <option value="easter">🐣 Пасха</option>
+                            <option value="valentine">❤️ День святого Валентина</option>
+                            <option value="halloween">🎃 Хэллоуин</option>
+                            <option value="general">🎁 Общий праздник</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-wishlist"></i> Желания (подарки)</label>
+                        <div id="wishes-container">
+                            <!-- Желания будут добавлены с помощью JavaScript -->
+                        </div>
+                        <button type="button" class="add-wish-btn" id="add-wish-btn">
+                            <i class="fas fa-plus"></i> Добавить желание
+                        </button>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-save"></i> Сохранить карточку
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <div class="logo">
+                    <i class="fas fa-gift logo-icon"></i>
+                    <span class="logo-text">WishMap</span>
+                </div>
+                <p class="footer-description">Сайт для записи и обмена желаниями с друзьями и близкими</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3><i class="fas fa-info-circle"></i> О проекте</h3>
+                <p>WishMap создан, чтобы дарить радость обмена желаниями! Здесь вы можете создавать тематические списки желаний, делиться ими с близкими и делать праздники ещё более особенными. Наша миссия — помогать людям дарить именно то, что хочет получить человек.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3><i class="fas fa-link"></i> Ссылки</h3>
+                <div class="footer-links">
+                    <a href="#" id="footer-home"><i class="fas fa-home"></i> Главная</a>
+                    <a href="#" id="footer-faq"><i class="fas fa-question-circle"></i> FAQ</a>
+                    <a href="https://t.me/Sunrrish" target="_blank"><i class="fab fa-telegram"></i> Поддержка @Sunrrish</a>
+                    <a href="#" id="footer-privacy"><i class="fas fa-shield-alt"></i> Конфиденциальность</a>
+                    <a href="#" id="footer-terms"><i class="fas fa-file-contract"></i> Условия использования</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 WishMap. Все права защищены. Сделано с <i class="fas fa-heart" style="color: #ff6b8b;"></i> для всех, кто верит в чудеса</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
